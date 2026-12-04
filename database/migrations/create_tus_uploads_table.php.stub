@@ -1,0 +1,32 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create(config('tus.table', 'tus_uploads'), function (Blueprint $table): void {
+            $table->ulid('id')->primary();
+            $table->string('profile');
+            $table->string('owner');
+            $table->unsignedBigInteger('length');
+            $table->unsignedBigInteger('offset')->default(0);
+            $table->json('metadata')->nullable();
+            $table->string('status', 16);
+            $table->string('mime_type')->nullable();
+            $table->string('rejection_reason')->nullable();
+            $table->timestamp('expires_at')->index();
+            $table->timestamps();
+
+            $table->index(['owner', 'status']);
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists(config('tus.table', 'tus_uploads'));
+    }
+};
