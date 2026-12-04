@@ -1,0 +1,104 @@
+/* The TusUpload field. Plain CSS on Filament's colour variables, so it needs no theme to scan the package. */
+.fi-fo-tus-upload {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.fi-fo-tus-upload-files {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.fi-fo-tus-upload-file {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--gray-950) 10%, transparent);
+}
+
+.dark .fi-fo-tus-upload-file {
+    box-shadow: 0 0 0 1px color-mix(in oklab, white 20%, transparent);
+}
+
+.fi-fo-tus-upload-file-details {
+    display: grid;
+    flex: 1;
+    gap: 0.25rem;
+    min-width: 0;
+}
+
+.fi-fo-tus-upload-file-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 500;
+    color: var(--gray-950);
+}
+
+.dark .fi-fo-tus-upload-file-name {
+    color: white;
+}
+
+a.fi-fo-tus-upload-file-name {
+    color: var(--primary-600);
+}
+
+.dark a.fi-fo-tus-upload-file-name {
+    color: var(--primary-400);
+}
+
+.fi-fo-tus-upload-progress {
+    width: 100%;
+    height: 0.375rem;
+    accent-color: var(--primary-600);
+}
+
+.fi-fo-tus-upload-status {
+    color: var(--gray-500);
+}
+
+.fi-fo-tus-upload-status-error {
+    color: var(--danger-600);
+}
+
+.dark .fi-fo-tus-upload-status-error {
+    color: var(--danger-400);
+}
+
+.fi-fo-tus-upload-dropzone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+    border: 1px dashed var(--gray-300);
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--gray-600);
+    cursor: pointer;
+}
+
+.fi-fo-tus-upload-dropzone:hover,
+.fi-fo-tus-upload-dropzone.fi-dragging {
+    background: var(--gray-50);
+}
+
+.dark .fi-fo-tus-upload-dropzone {
+    border-color: color-mix(in oklab, white 20%, transparent);
+    color: var(--gray-300);
+}
+
+.dark .fi-fo-tus-upload-dropzone:hover,
+.dark .fi-fo-tus-upload-dropzone.fi-dragging {
+    background: color-mix(in oklab, white 5%, transparent);
+}
+
+.fi-fo-tus-upload-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
